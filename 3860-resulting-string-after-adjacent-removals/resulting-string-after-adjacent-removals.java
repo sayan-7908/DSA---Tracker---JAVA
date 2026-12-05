@@ -1,16 +1,17 @@
 class Solution {
     public String resultingString(String s) {
-        StringBuilder stack = new StringBuilder();
-        for (char ch : s.toCharArray()) {
-            if (stack.length() > 0) {
-                char last = stack.charAt(stack.length() - 1);
-                if (Math.abs(last - ch) == 1 || Math.abs(last - ch) == 25) {
-                    stack.deleteCharAt(stack.length() - 1);
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < s.length(); i++) {
+            char current = s.charAt(i);
+            if (sb.length() > 0) {
+                char last = sb.charAt(sb.length() - 1);
+                if (Math.abs(current - last) == 1 || Math.abs(current - last) == 25) {
+                    sb.deleteCharAt(sb.length() - 1);
                     continue;
                 }
             }
-            stack.append(ch);
+            sb.append(current);
         }
-        return stack.toString();
+        return sb.toString();
     }
 }
